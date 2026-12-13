@@ -46,6 +46,11 @@ Eigen::Matrix3Xd aggregateMap(std::vector<Eigen::Matrix3Xd> const& point_sequenc
 
 std::vector<Eigen::Matrix3Xd> findOrthogonalSubset(Eigen::Matrix3Xd const& points, Config const& config) {
   auto planar_indices = findPlanarPoints(MapTree(points, config.knn_rad));
+  // fork: a cluster keeps more than min_clust_size normals, so with no more planar points than that the subset is
+  // empty; returning it here spares alglib's clusterizer an empty input, on which it throws
+  if (planar_indices.size() <= static_cast<size_t>(config.min_clust_size)) {
+    return {};
+  }
   auto pcd = cilantro::PointCloud3d(points);
   // TODO (achains): pow(knn_rad, 2)?
   pcd.estimateNormalsKNNInRadius(config.max_nn, config.knn_rad, true);

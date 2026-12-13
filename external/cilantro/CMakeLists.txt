@@ -1,20 +1,5 @@
-find_package(cilantro QUIET)
-
-#if (NOT cilantro_FOUND)
-include(ExternalProject)
-ExternalProject_Add(
-    cilantro_external
-    PREFIX cilantro
-    GIT_REPOSITORY https://github.com/kzampog/cilantro.git
-    GIT_TAG origin/master
-    CMAKE_ARGS
-        -DBUILD_EXAMPLES=OFF
-        -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
-        -DBUILD_SHARED_LIBS=OFF
-)
-ExternalProject_Get_Property(cilantro_external INSTALL_DIR)
-set(cilantro_LIBRARIES
-"${INSTALL_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX}cilantro${CMAKE_STATIC_LIBRARY_SUFFIX}"
-CACHE INTERNAL "" FORCE
-)
-#endif()
+# fork: cilantro is found, not fetched: install it and pass its prefix in CMAKE_PREFIX_PATH. Build it with
+# -DBUILD_SHARED_LIBS=OFF -DBUILD_EXAMPLES=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DENABLE_NATIVE_BUILD_OPTIMIZATIONS=OFF:
+# an Eigen built for -march=native breaks the module's alignment, and the module aborts with a double free at exit.
+find_package(cilantro REQUIRED)
+set(cilantro_LIBRARIES cilantro CACHE INTERNAL "" FORCE)  # the exported target carries its include dirs

@@ -22,8 +22,8 @@ add_executable(unit-tests
 #    target_link_libraries(unit-tests PRIVATE Eigen3::Eigen)
 #endif()
 
+find_package(cilantro REQUIRED)
 target_link_libraries(unit-tests PRIVATE ${cilantro_LIBRARIES})
-target_include_directories(unit-tests PRIVATE "${CMAKE_BINARY_DIR}/external/cilantro/cilantro/include")
 
 target_link_libraries(unit-tests PRIVATE gtest_main)
 target_link_libraries(unit-tests PRIVATE map_metrics)

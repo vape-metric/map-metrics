@@ -26,6 +26,8 @@ endif()
 
 find_package(Eigen3 REQUIRED)
 find_package(cilantro REQUIRED)
+find_package(OpenMP REQUIRED)  # fork: per-point neighbourhood statistics run in parallel
+target_link_libraries(${TARGET_NAME} PUBLIC OpenMP::OpenMP_CXX)
 
 find_package(Boost 1.55.0 REQUIRED COMPONENTS graph)
 if(Boost_FOUND)
@@ -43,8 +45,6 @@ target_include_directories(
     PRIVATE
     $<BUILD_INTERFACE:${TARGET_SOURCE_DIR}>
 )
-# TODO (achains): Remove this
-target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_BINARY_DIR}/external/cilantro/cilantro/include")
 target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_BINARY_DIR}/external/alglib/include")
 
 target_link_libraries(${TARGET_NAME} PUBLIC Eigen3::Eigen)
